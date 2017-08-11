@@ -8,7 +8,9 @@ Also, a single variant can have more than one annotation, due to:
 - Multiple (overlapping) genes in the genomic location of the variant.
 - the variant spanning multiple genes (e.g. a translocation, large deletion, etc.)
 
-When you count the number of variants, you must keep all these in mind to count them properly (SnpEff does all this).
+When you count the number of variants, you must keep all these in mind to count them properly. 
+Obviously, SnpEff does take all this into account when counting the variants for the summary HTML.
+
 Many people who claim that there is a mismatch between the number of variants in the summary (HTML) file and the number of variants in the VCF file, are just making mistakes when counting the variants because they forget one or more of these previous items.
 
 A typical scenario is that people are "counting the variants" using something like:
