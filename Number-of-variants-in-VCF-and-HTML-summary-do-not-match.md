@@ -1,7 +1,8 @@
 
 First of all, SnpEff probably giving you the right numbers, the mismatch might not be a bug, but a simple interpretation issue.
 
-**Important:** 
+### How to count variants / annotations properly
+
 It is important to remember that the VCF format specification allows having multiple variants in a single line.
 Also, a single variant can have more than one annotation, due to:
 - Multiple transcripts (isoforms) of a gene.
@@ -10,6 +11,8 @@ Also, a single variant can have more than one annotation, due to:
 
 When you count the number of variants, you must keep all these in mind to count them properly. 
 Obviously, SnpEff does take all this into account when counting the variants for the summary HTML.
+
+### Typical counting mistake
 
 Many people who claim that there is a mismatch between the number of variants in the summary (HTML) file and the number of variants in the VCF file, are just making mistakes when counting the variants because they forget one or more of these previous items.
 
