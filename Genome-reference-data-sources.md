@@ -3,7 +3,9 @@ SnpEff genome databases are built from genomic data sources, such as Ensembl, Re
 
 Sometimes, information is provided in the `snpEff.config` file, under the `genome_name.reference` entry.
 
-**Example 1:** If you are looking for the `GRCh37.75` genome, you can search for the entry in `snpEff.conf` file:
+### Example 1: GRCh37.75
+
+If you are looking for the `GRCh37.75` genome, you can search for the entry in `snpEff.conf` file:
 
 ```
 $ grep -A 1 GRCh37.75 snpEff.config
@@ -12,7 +14,9 @@ GRCh37.75.reference : ftp://ftp.ensembl.org/pub/release-75/gtf/
 ```
  As you can see, the genome data is from Ensembl, release 75 (as expected).
 
-**Example 2:** If you are looking for the `hg19` genome, you can also search for the entry in `snpEff.conf` file:
+### Example 2: hg19
+
+If you are looking for the `hg19` genome, you can also search for the entry in `snpEff.conf` file:
 
 ```
 $ grep -i hg19.genome snpEff.config 
@@ -32,7 +36,7 @@ $ ls -al data/hg19/snpEffectPredictor.bin
 
 So this`hg19` database was retrieved from UCSC around on March 19th.
 
-**Example 3:**
+### Example 3: Salmonella_enterica
 
 Sometimes the information is in the genome's `reference` entry is not enough to determine which exact version was used, but the `snpEff.config` file provides some additional information in the comments
 For example, let's say we'd like to find the data source for `Salmonella_enterica` genome
