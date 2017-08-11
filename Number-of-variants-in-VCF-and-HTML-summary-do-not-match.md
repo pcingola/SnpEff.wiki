@@ -16,9 +16,9 @@ Obviously, SnpEff does take all this into account when counting the variants for
 
 Many people who claim that there is a mismatch between the number of variants in the summary (HTML) file and the number of variants in the VCF file, are just making mistakes when counting the variants because they forget one or more of these previous items.
 
-A typical scenario is that people are "counting the variants" using something like:
+A typical scenario is, for example, that people are "counting missense variants" using something like this:
 ```
 grep missense file.vcf | wc -l
 ```
-This is counting lines in a VCF file, as opposed to counting variants or annotations and , as mentioned previously, the number of lines in a VCF file is not the same as the number of variants or the number of annotations.
+This is counting _"lines in a VCF file that have at least one missense variants"_, as opposed to counting _"missense annotations"_ and, as mentioned previously, the number of lines in a VCF file is not the same as the number of annotations or the number of variants.
 
