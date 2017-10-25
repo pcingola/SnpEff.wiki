@@ -68,8 +68,9 @@ Let's see how to fix them.
 # Fixing ClinVar's VCF database
 
 So, you need to fix ClinVar by either: 
-  i) Remove the offending fields from the VCF file
-  ii) Fix the character coding for the offending values
+
+1. Remove the offending fields from the VCF file
+1. Fix the character coding for the offending values
 
 ### Option 1: Remove the offending fields
 
