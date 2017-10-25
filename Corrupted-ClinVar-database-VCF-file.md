@@ -154,7 +154,7 @@ $ zcat clinvar.vcf.gz \
 
 **The fix:**
 
-Now, let's put all the previous fixed toghether:
+Now, let's put the two previously explained fixes toghether:
 ```
 $ zcat clinvar.vcf.gz \
     | sed 's/\&base_change=/\&base_change%3D/g' \
@@ -169,7 +169,7 @@ $ bgzip clinvar.fixed.vcf
 $ tabix clinvar.fixed.vcf.gz 
 ```
 
-Now we can re-check the new file to make sure it's OK.
+We re-check the new
 ```
 $ java -jar SnpSift.jar vcfCheck clinvar.fixed.vcf.gz 
 ....................................................................................................
