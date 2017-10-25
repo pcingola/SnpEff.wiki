@@ -121,5 +121,52 @@ $ java -jar SnpSift.jar vcfCheck clinvar.vcf.gz 2>&1 | grep "INFO field" | grep 
 		INFO field 'CLNVI' has an invalid value 'Breast_Cancer_Information_Core__(BRCA2):215&base_change=T_to_C' (no spaces, tabs, '=' or ';' are allowed)
 ```
 OK, this one seems easy: All we need to do is change `&base_change=` to `&base_change%3D`
+This can be done with a simple `sed` command:
 
+```
+$ zcat clinvar.vcf.gz | sed 's/\&base_change=/\&base_change%3D/g'
+```
 
+How about the other field?
+```
+$ java -jar SnpSift.jar vcfCheck clinvar.vcf.gz 2>&1 | grep "INFO field" | grep CLNHGVS | head
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.25717365C=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.25735202G=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.25735306T=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.25735331G=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.94578548T=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.98348885G=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.100672060T=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.114377568A=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.161599571T=' (no spaces, tabs, '=' or ';' are allowed)
+		INFO field 'CLNHGVS' has an invalid value 'NC_000001.10:g.161599643T=' (no spaces, tabs, '=' or ';' are allowed)
+```
+
+This is essentially the same, but we need four `sed` commands (one for each base):
+```
+$ zcat clinvar.vcf.gz | sed 's/A=;/A%3D;/' | sed 's/C=;/C%3D;/' | sed 's/G=;/G%3D;/' | sed 's/T=;/T%3D;/'  > clinvar.fixed_2.vcf
+```
+
+Now, let's put all the previous fixed toghether:
+```
+$ zcat clinvar.vcf.gz \
+    | sed 's/\&base_change=/\&base_change%3D/g' \
+    | sed 's/A=;/A%3D;/' \
+    | sed 's/C=;/C%3D;/' \
+    | sed 's/G=;/G%3D;/' \
+    | sed 's/T=;/T%3D;/'
+    > clinvar.fixed.vcf
+
+# Let's also compress and index the new file so we can use it as a database
+$ bgzip clinvar.fixed.vcf 
+$ tabix clinvar.fixed.vcf.gz 
+```
+
+Now we can re-check the new file to make sure it's OK.
+```
+$ java -jar SnpSift.jar vcfCheck clinvar.fixed.vcf.gz 
+....................................................................................................
+100000	....................................................................................................
+200000	..................................................................................................
+```
+OK, we are done.
