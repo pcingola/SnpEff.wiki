@@ -1,5 +1,5 @@
 
-Unfortunately, it seems that some version of ClinVar have illegal values.
+It looks lik that some ClinVar versions have illegal VCF values, which will make downstream analysis tools, such as `SnpSift` to report the errors.
 
 For example, if you look into the file:
 
