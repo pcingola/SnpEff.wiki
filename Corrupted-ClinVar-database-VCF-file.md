@@ -144,7 +144,11 @@ $ java -jar SnpSift.jar vcfCheck clinvar.vcf.gz 2>&1 | grep "INFO field" | grep 
 
 This is essentially the same, but we need four `sed` commands (one for each base):
 ```
-$ zcat clinvar.vcf.gz | sed 's/A=;/A%3D;/' | sed 's/C=;/C%3D;/' | sed 's/G=;/G%3D;/' | sed 's/T=;/T%3D;/'  > clinvar.fixed_2.vcf
+$ zcat clinvar.vcf.gz \
+    | sed 's/A=;/A%3D;/' \
+    | sed 's/C=;/C%3D;/' \
+    | sed 's/G=;/G%3D;/' \
+    | sed 's/T=;/T%3D;/'
 ```
 
 Now, let's put all the previous fixed toghether:
