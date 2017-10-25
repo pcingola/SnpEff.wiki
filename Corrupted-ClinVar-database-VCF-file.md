@@ -1,3 +1,4 @@
+
 Unfortunately, it seems that some version of ClinVar have illegal values.
 
 For example, if you look into the file:
@@ -41,3 +42,7 @@ So, you need to fix ClinVar by either: 
   i) Remove the "CLNVI" field from the VCF file
   ii) Fix the character coding for the offending values
 
+
+# Fixing ClinVar's VCF database
+
+Op
