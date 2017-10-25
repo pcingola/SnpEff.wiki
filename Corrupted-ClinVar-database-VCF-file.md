@@ -158,7 +158,7 @@ $ zcat clinvar.vcf.gz \
     | sed 's/A=;/A%3D;/' \
     | sed 's/C=;/C%3D;/' \
     | sed 's/G=;/G%3D;/' \
-    | sed 's/T=;/T%3D;/'
+    | sed 's/T=;/T%3D;/' \
     > clinvar.fixed.vcf
 
 # Let's also compress and index the new file so we can use it as a database
