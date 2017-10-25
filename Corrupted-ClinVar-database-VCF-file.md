@@ -152,6 +152,8 @@ $ zcat clinvar.vcf.gz \
     | sed 's/T=;/T%3D;/'
 ```
 
+**The fix:**
+
 Now, let's put all the previous fixed toghether:
 ```
 $ zcat clinvar.vcf.gz \
