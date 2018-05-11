@@ -5,7 +5,9 @@ Chromosome does not exist in the reference database. Typically this means that t
 
 This error could be caused because you are trying to annotate using a reference genome that is different than the one you used for sequence alignment. Obviously doing this makes no sense and the annotation information you'll get will be garbage. That's why SnpEff shows you an error message. 
 
-**Possible solution:** Sometime SnpEff database matches the reference genome for your organism, and it's just that the chromosome names are changed. In this case, you can fix the error by changing the chromome names in your input file. 
+### Solution
+
+Sometimes SnpEff database matches the reference genome for your organism, and it's just that the chromosome names are changed. In this case, you can fix the error by changing the chromosome names in your input file. 
 
 You can see the chromosome names used by SnpEff's database by using -v (verbose) option. SnpEff will show a line like this one:
 
