@@ -9,10 +9,15 @@ This error could be caused because you are trying to annotate using a reference 
 
 Sometimes SnpEff database matches the reference genome for your organism, and it's just that the chromosome names are changed. In this case, you can fix the error by changing the chromosome names in your input file. 
 
-You can see the chromosome names used by SnpEff's database by using -v (verbose) option. SnpEff will show a line like this one:
+You can see the chromosome names used by SnpEff's database by using `-v` (verbose) option. SnpEff will show a line like this one:
 
 ```
-# Chromosomes names [sizes]  : '1' [249250621] '2' [243199373] ...
+$ java -Xmx4g -jar snpEff.jar -v genomeName my.vcf > my.ann.vcf
+...
+... 
+# Chromosomes names [sizes]  : '1' [249250621] '2' [243199373]
+...
+...
 ```
 
 You can see the chromosome names in your input VCF file using a command like this one
