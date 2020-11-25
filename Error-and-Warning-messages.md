@@ -11,8 +11,8 @@ SnpEff defines several messages in roughly 3 categories:
 
 
 ### WARNING
-- WARNING_SEQUENCE_NOT_AVAILABLE // The exon does not have reference sequence information
-- WARNING_REF_DOES_NOT_MATCH_GENOME // Sequence reference does not match variant's reference (alignment problem?)
+- WARNING_SEQUENCE_NOT_AVAILABLE: The exon does not have reference sequence information, as such, the annotation may not be calculated (e.g. incomplete transcripts)
+- WARNING_REF_DOES_NOT_MATCH_GENOME: The genome reference does not match the variant's reference. For example, if the VCF file indicates that the reference at a certain location is 'A', while SnpEff's database indicates that the reference should be 'C', this WARNING would be added. Under normal circumstances, there should be none of these warnings (or at most a handful). If too many of these warnings are seen, it is a severe problem. A typical case is when trying to annotate using a different genome than the one used for alignment (e.g. reads are aligned to hg19 but variants are annotated to using hg38)
 - WARNING_TRANSCRIPT_INCOMPLETE // Number of coding bases is NOT multiple of 3, so there is missing information for at least one codon.
 - WARNING_TRANSCRIPT_MULTIPLE_STOP_CODONS // Multiple STOP codons found in a CDS (usually indicates frame errors un one or more exons)
 - WARNING_TRANSCRIPT_NO_START_CODON // Start codon does not match any 'start' codon in the CodonTable
