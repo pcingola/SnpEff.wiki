@@ -69,7 +69,7 @@ IMPORTANT: If too many of these warnings are seen, this indicates a severe probl
 
 ### ERROR_OUT_OF_EXON
 
-The variant is falling outside the exon.
+An exonic variant is falling outside the exon.
 
 ### ERROR_MISSING_CDS_SEQUENCE
 
