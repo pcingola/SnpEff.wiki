@@ -7,7 +7,8 @@ SnpEff defines several messages in roughly 3 categories:
 
 ### INFO
 
-- INFO_REALIGN_3_PRIME: The variant has been realigned to the most 3-prime position within the transcript. This is usually done to comply with HGVS specification to always report the most 3-prime annotation.
+- INFO_REALIGN_3_PRIME: The variant has been realigned to the most 3-prime position within the transcript. This is usually done to comply with HGVS specification to always report the most 3-prime annotation. While VCF requires to realign to the left-most of the reference genome, HGSV requires to realign to the most 3-prime. These two specifications are contradicting in some cases, so in order to comply with HGSV, sometimes a local realignment is required. This message is just indicating that a realignment was performed, so *the original coordinates from the VCF file are not exactly the same as the coordinates used to calculate the variant annotation*
+
 
 ### WARNING
 - WARNING_SEQUENCE_NOT_AVAILABLE // The exon does not have reference sequence information
