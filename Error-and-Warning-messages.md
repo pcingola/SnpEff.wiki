@@ -27,7 +27,6 @@ Under normal circumstances, there should be none of these warnings (or at most a
 
 IMPORTANT: If too many of these warnings are seen, this indicates a severe problem (version mismatch between your VCF files and the reference genome). A typical case when too many of these warning are seen is when trying to annotate using a different genome than the one used for alignment (e.g. reads are aligned to hg19 but variants are annotated to using hg38)
 
-
 ### WARNING_TRANSCRIPT_INCOMPLETE
 
 The number of coding bases is NOT multiple of 3, so there is missing information for at least one codon.
@@ -38,6 +37,7 @@ This could happen in genomes that are not well understood.
 
 Multiple STOP codons found in a CDS.
 There should be only one STOP codon at the end of the transcript, but in this case, the transcript has multiple STOP codons, which is unlikely to be real.
+
 This usually indicates an error on the reference genome (or database).
 Could for, for example, indicating frame errors in the reference genome for one or more exons in this transcript.
 
@@ -61,7 +61,7 @@ See more details (here)[https://github.com/pcingola/SnpEff/wiki/ERROR_CHROMOSOME
 
 ## ERROR_OUT_OF_CHROMOSOME_RANGE
 
-Variant is outside chromosome.
+Variant's genomic position is outside chromosome's range.
 
 Simple, the variant coordinate is outside the reference genome chromosome's length.
 
@@ -71,4 +71,8 @@ IMPORTANT: If too many of these warnings are seen, this indicates a severe probl
 
 ### ERROR_MISSING_CDS_SEQUENCE
 
-Missing coding sequence information
+Missing coding sequence information. 
+In this case, the full variant annotation cannot be calculated due to missing CDS information.
+
+This usually indicates an error on the reference genome (or database).
+
