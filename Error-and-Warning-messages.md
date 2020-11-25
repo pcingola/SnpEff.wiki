@@ -59,7 +59,7 @@ Chromosome name not found. Typically due to mismatch in chromosome naming conven
 
 See more details (here)[https://github.com/pcingola/SnpEff/wiki/ERROR_CHROMOSOME_NOT_FOUND]
 
-## ERROR_OUT_OF_CHROMOSOME_RANGE
+### ERROR_OUT_OF_CHROMOSOME_RANGE
 
 Variant's genomic position is outside chromosome's range.
 
@@ -68,6 +68,8 @@ Simple, the variant coordinate is outside the reference genome chromosome's leng
 IMPORTANT: If too many of these warnings are seen, this indicates a severe problem (version mismatch between your VCF files and the reference genome). A typical case when too many of these warning are seen is when trying to annotate using a different genome than the one used for alignment (e.g. reads are aligned to hg19 but variants are annotated to using hg38)
 
 ### ERROR_OUT_OF_EXON
+
+The variant is falling outside the exon.
 
 ### ERROR_MISSING_CDS_SEQUENCE
 
